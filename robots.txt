@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://SwapnilPande.github.io/sitemap.xml
+Sitemap: https://swapnilpande.me/sitemap.xml
