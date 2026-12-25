@@ -1,0 +1,99 @@
+# Home page content. Newest first. Months are inclusive; an empty `to` means "now".
+# theme: one of the [data-theme] blocks at the top of assets/css/home.css.
+# row: 1 or 2, which line of the timeline strip the bar sits on.
+
+eras:
+  - label: ATDev
+    theme: atdev
+    row: 1
+    from: "2026-01"
+    to: ""
+    heading: ATDev
+    job: Senior Robotics Research Engineer
+    text: Manipulation for robotic wheelchairs, as part of RAMMP, a five-year program led by the University of Pittsburgh and funded by ARPA-H.
+  - label: Every Flavor Robotics
+    theme: efr
+    row: 1
+    from: "2023-02"
+    to: "2025-08-15"
+    heading: Every Flavor Robotics
+    job: Founder and CEO
+    text: Open-source robots, the MotorGo motor controller, and EtchBot, which draws your portrait on an Etch-a-Sketch in under 60 seconds.
+  - label: Vanderbilt, contract
+    theme: vanderbilt
+    row: 2
+    from: "2022-08-20"
+    to: "2022-12"
+    heading: Vanderbilt University
+    job: Robotics contractor
+    text: Five prototype mobile robots for wet-lab automation, and the software that ran them.
+  - label: Argo AI
+    theme: cmu
+    row: 1
+    from: "2022-01"
+    to: "2022-08-15"
+    heading: Argo AI
+    job: Research intern, motion planning, while at Carnegie Mellon
+    text: Took offline reinforcement learning from simulation to real driving data.
+  - label: Carnegie Mellon, MS
+    theme: cmu
+    row: 2
+    from: "2020-08"
+    to: "2022-08-15"
+    heading: Carnegie Mellon
+    job: MS in Robotics, Auton Lab
+    text: Teaching cars to drive from recorded data alone, with Jeff Schneider.
+  - label: Biorobotics Lab, CMU
+    theme: cmu
+    row: 1
+    from: "2019-05"
+    to: "2019-08"
+    heading: Biorobotics Lab, CMU
+    job: Visiting student, while at Vanderbilt
+    text: Multi-agent and model-based reinforcement learning, with Howie Choset.
+  - label: Vanderbilt, BE
+    theme: vanderbilt
+    row: 2
+    from: "2016-08"
+    to: "2020-05"
+    heading: Vanderbilt University
+    job: BE in Mechanical Engineering, summa cum laude
+    text: Four years of mechanical and computer engineering, learning to build whole robots.
+
+# The home page News list shows the three newest of these.
+events:
+  - date: "2025-08-15"
+    title: Left Every Flavor Robotics
+    url: /news/leaving_efr/
+  - date: "2024-06-20"
+    title: EtchBot demoed at Open Sauce
+    url: /news/efr_open_sauce/
+  - date: "2024-05-10"
+    title: EtchBot featured on Hackaday
+    url: https://hackaday.com/2024/05/20/etch-a-sketch-camera-is-open-source/
+  - date: "2024-02-21"
+    title: MotorGo Mini 200% funded on Kickstarter
+    url: https://www.kickstarter.com/projects/motorgo/motorgo-mini-the-centerpiece-of-your-next-robot
+  - date: "2023-06-01"
+    title: Multi-Alpha SAC paper at ICRA
+    url: https://doi.org/10.1109/ICRA48891.2023.10161395
+  - date: "2023-04-03"
+    title: Launched Every Flavor Robotics
+    url: /news/efr_starting/
+  - date: "2022-10-04"
+    title: Defended my master’s thesis
+    url: https://www.ri.cmu.edu/app/uploads/2022/08/thesis_final.pdf
+  - date: "2022-07-17"
+    title: Optimism bias paper at ICML
+    url: https://proceedings.mlr.press/v162/villaflor22a/villaflor22a.pdf
+
+publications:
+  - venue: ICRA 2023
+    title: "Multi-Alpha Soft Actor-Critic: Overcoming Stochastic Biases in Max-Entropy RL"
+    url: https://doi.org/10.1109/ICRA48891.2023.10161395
+  - venue: ICML 2022
+    title: Addressing Optimism Bias in Sequence Modeling for RL
+    url: https://proceedings.mlr.press/v162/villaflor22a/villaflor22a.pdf
+  - venue: Thesis
+    title: "Driving by Dreaming: Offline Model-Based RL for Autonomous Vehicles"
+    url: https://www.ri.cmu.edu/app/uploads/2022/08/thesis_final.pdf
