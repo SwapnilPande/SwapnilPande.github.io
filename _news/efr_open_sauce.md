@@ -73,5 +73,3 @@ It was incredibly inspiring to meet creators equally as passionate as us in all 
   </div>
 
 </div>
-
-
