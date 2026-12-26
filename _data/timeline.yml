@@ -1,64 +1,78 @@
-# Home page content. Newest first. Months are inclusive; an empty `to` means "now".
+# Home page content. Months are inclusive; an empty `to` means "now".
 # theme: one of the [data-theme] blocks at the top of assets/css/home.css.
 # row: 1 or 2, which line of the timeline strip the bar sits on.
+#
+# Eras with a `chapter` get a screen of their own, newest first. Optional for chapters:
+#   weight: how much scrolling the chapter takes (default 1)
+#   since:  where the chapter's time starts, if not `from`
+#   stops:  dates to pass at even intervals; one more than the number of screens
+#   span:   the years shown above the heading
+#   include: bespoke markup for the chapter, in _includes/
+# Eras without a `chapter` come after the chapters; they show on the strip only.
 
 eras:
   - label: ATDev
+    chapter: ATDev
     theme: atdev
     row: 1
+    weight: .7
     from: "2026-01"
+    since: "2025-08-16"
     to: ""
+    span: 2026, now
     heading: ATDev
     job: Senior Robotics Research Engineer
-    text: Manipulation for robotic wheelchairs, as part of RAMMP, a five-year program led by the University of Pittsburgh and funded by ARPA-H.
+    text: Robotic arms for wheelchairs, as part of RAMMP, a five-year ARPA-H program.
   - label: Every Flavor Robotics
+    chapter: Every Flavor
     theme: efr
     row: 1
+    weight: 3.3
     from: "2023-02"
     to: "2025-08-15"
+    stops: "2025-08-15,2024-10,2024-04,2024-01,2023-04,2023-02"
+    span: 2023 to 2025
     heading: Every Flavor Robotics
     job: Founder and CEO
-    text: Open-source robots, the MotorGo motor controller, and EtchBot, which draws your portrait on an Etch-a-Sketch in under 60 seconds.
-  - label: Vanderbilt, contract
+    text: We built robots in public, and sold the parts to build your own.
+    include: home/efr.liquid
+  - label: Carnegie Mellon, MS
+    chapter: Carnegie Mellon
+    theme: cmu
+    row: 2
+    weight: .8
+    from: "2020-08"
+    to: "2022-08-15"
+    span: 2020 to 2022
+    heading: Carnegie Mellon
+    job: MS in Robotics, Auton Lab
+    text: Teaching cars to drive from recorded data alone, then on real driving data at Argo AI.
+  - label: Vanderbilt, BE
+    chapter: Vanderbilt
     theme: vanderbilt
     row: 2
-    from: "2022-08-20"
-    to: "2022-12"
+    weight: .7
+    from: "2016-08"
+    to: "2020-05"
+    span: 2016 to 2020
     heading: Vanderbilt University
-    job: Robotics contractor
-    text: Five prototype mobile robots for wet-lab automation, and the software that ran them.
+    job: BE in Mechanical Engineering, summa cum laude
+    text: Learning to build whole robots.
   - label: Argo AI
     theme: cmu
     row: 1
     from: "2022-01"
     to: "2022-08-15"
-    heading: Argo AI
-    job: Research intern, motion planning, while at Carnegie Mellon
-    text: Took offline reinforcement learning from simulation to real driving data.
-  - label: Carnegie Mellon, MS
-    theme: cmu
+  - label: Vanderbilt, contract
+    theme: vanderbilt
     row: 2
-    from: "2020-08"
-    to: "2022-08-15"
-    heading: Carnegie Mellon
-    job: MS in Robotics, Auton Lab
-    text: Teaching cars to drive from recorded data alone, with Jeff Schneider.
+    from: "2022-08-20"
+    to: "2022-12"
   - label: Biorobotics Lab, CMU
     theme: cmu
     row: 1
     from: "2019-05"
     to: "2019-08"
-    heading: Biorobotics Lab, CMU
-    job: Visiting student, while at Vanderbilt
-    text: Multi-agent and model-based reinforcement learning, with Howie Choset.
-  - label: Vanderbilt, BE
-    theme: vanderbilt
-    row: 2
-    from: "2016-08"
-    to: "2020-05"
-    heading: Vanderbilt University
-    job: BE in Mechanical Engineering, summa cum laude
-    text: Four years of mechanical and computer engineering, learning to build whole robots.
 
 # The home page News list shows the three newest of these.
 events:
