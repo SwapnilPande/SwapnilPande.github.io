@@ -1,0 +1,58 @@
+<!-- Every Flavor chapter. Screens here and the dates in `stops` in _data/timeline.yml must match: one more date than screens. -->
+<header>
+  <p class="span">{{ include.era.span }}</p>
+  <h2>{{ include.era.heading }}</h2>
+  <p class="job">{{ include.era.job }}</p>
+  <p class="what">{{ include.era.text }}</p>
+</header>
+<ol class="beats">
+  <li data-tab="Students">
+    <div class="fig board"><canvas width="1100" height="781" role="img" aria-label="The MotorGo Plink circuit board, turning"></canvas></div>
+    <div class="fig layout">
+      <img
+        src="{{ '/assets/home/board/layout.webp' | relative_url }}"
+        width="1500"
+        height="1292"
+        alt="The copper layout of the same board"
+        loading="lazy"
+      >
+    </div>
+    <p class="num">200+ students</p>
+    <p class="line">learned robotics at <a href="https://www.cs.cmu.edu/~16311/current/">Carnegie Mellon</a> on MotorGo, our board.</p>
+  </li>
+  <li data-tab="Views">
+    <button
+      type="button"
+      class="fig face"
+      data-zoom
+      aria-label="EtchBot’s portrait of William Osman on its Etch-a-Sketch screen. Zoom into the drawing"
+    >
+      <canvas></canvas><span class="lens"><b>Zoom in</b></span>
+    </button>
+    <p class="num">850,000+ views</p>
+    <p class="line">Two videos about one Etch-a-Sketch that draws your face.</p>
+    <p class="who">On screen: William Osman, drawn by EtchBot.</p>
+  </li>
+  <li data-tab="Subscribers">
+    <div class="fig dots"><canvas role="img" aria-label="53,900 dots, one for each subscriber"></canvas></div>
+    <p class="num"><span class="count">53,900</span> subscribers</p>
+    <p class="line">They came for <a href="https://www.youtube.com/@EveryFlavorRobot">the robots</a>, and stayed to build their own.</p>
+  </li>
+  <li data-tab="Robots">
+    <div class="fig bots">
+      <canvas role="img" aria-label="Twelve robots drawn with one continuous line"></canvas>
+      <div class="player"></div>
+      <div class="vid">
+        <p class="vt"></p>
+        <p><a target="_blank" rel="noopener">Watch on YouTube</a></p>
+        <button type="button" class="act">Back to the robots</button>
+      </div>
+    </div>
+    <p class="num">10+ robots</p>
+    <p class="line">Before there was a company to run, we just built them. Pick an underlined one to watch.</p>
+  </li>
+  <li data-tab="The start" class="start">
+    <p class="num">Robots should do something cool.</p>
+    <i></i>
+  </li>
+</ol>

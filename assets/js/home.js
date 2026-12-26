@@ -27,6 +27,33 @@
   const START = Math.min(...E.map((e) => e.a)),
     pct = (t) => ((t - START) / (NOW - START)) * 100 + "%";
 
+  // Chapters: one short stop per scroll. Smaller roles stay on the strip and are mentioned in the text.
+  const C = E.filter((e) => e.chapter);
+  C.forEach((c, i) => {
+    c.hi = i ? C[i - 1].lo : NOW;
+    c.lo = i === C.length - 1 ? START : year(c.since || c.from);
+  });
+  // each chapter has a scroll weight, and may name dates to pass at even intervals
+  let sum = 0;
+  C.forEach((c) => {
+    c.w = +c.weight || 1;
+    c.at = sum;
+    sum += c.w;
+    const s = c.stops ? c.stops.split(",").map((d) => year(d)) : [];
+    c.keys = s.length ? [c.hi, ...s.slice(1, -1), c.lo] : [c.hi, c.lo];
+  });
+  const timeAt = (c, f) => {
+    const n = c.keys.length - 1,
+      k = Math.min(n - 1, Math.floor(f * n));
+    return c.keys[k] + (c.keys[k + 1] - c.keys[k]) * (f * n - k);
+  };
+  const fracAt = (c, t) => {
+    const n = c.keys.length - 1;
+    let k = c.keys.findIndex((x, i) => i < n && t <= x + 1e-9 && t >= c.keys[i + 1] - 1e-9);
+    k = k < 0 ? 0 : k;
+    return (k + (c.keys[k] - t) / (c.keys[k] - c.keys[k + 1])) / n;
+  };
+  const next = $(".next");
   const add = (tag, cls, css = {}) => {
     const n = document.createElement(tag);
     n.className = cls;
@@ -57,14 +84,40 @@
     flag = document.createElement("span");
   head.append(flag);
   const hint = add("div", "hint");
-  hint.textContent = "Scroll to go back in time";
+  hint.textContent = "Scroll, or click any year";
   const scrub = add("input", "scrub");
   Object.assign(scrub, { type: "range", min: START, max: NOW, step: 0.01, value: NOW });
   scrub.setAttribute("aria-label", "Move through the timeline");
 
-  const span = () => eras.offsetHeight - stage.offsetHeight - 1;
-  const go = (t) => scrollTo({ top: eras.offsetTop + clamp((NOW - t) / (NOW - START), 0, 1) * span(), behavior: "instant" });
+  const unit = () => (eras.offsetHeight - stage.offsetHeight - 1) / sum,
+    still = matchMedia("(prefers-reduced-motion:reduce)");
+  const flow = matchMedia("(max-width:820px), (max-height:600px)"); // small windows: a normal page, nothing pinned
+  const to = (u, smooth) =>
+    scrollTo({
+      top: flow.matches
+        ? C[Math.floor(u)].el.getBoundingClientRect().top + scrollY
+        : eras.offsetTop + (C[Math.floor(u)].at + (u % 1) * C[Math.floor(u)].w) * unit(),
+      behavior: smooth && !still.matches ? "smooth" : "instant",
+    });
+  const go = (t) => {
+    const i = Math.max(
+      0,
+      C.findIndex((c) => t >= c.lo - 1e-9)
+    );
+    to(i + clamp(fracAt(C[i], t), 0, 0.999));
+  };
   scrub.oninput = () => go(+scrub.value);
+  // Every Flavor has beats inside its chapter; each gets a tab, so none has to be scrolled through
+  const beats = $$(".beats > li"),
+    tabs = $(".tabs"),
+    efrAt = C.findIndex((c) => c.theme === "efr");
+  beats.forEach((b, i) => {
+    const t = document.createElement("button");
+    t.type = "button";
+    t.textContent = b.dataset.tab;
+    t.onclick = () => to(efrAt + (i + 0.3) / beats.length, true);
+    tabs.append(t);
+  });
 
   const say = (n) => {
     readout.textContent = "";
@@ -86,7 +139,38 @@
     const top = eras.offsetTop,
       y = scrollY;
     const k = clamp((y - top * 0.25) / (top * 0.6), 0, 1); // lines grow into bars as the first page leaves
-    const t = NOW - clamp((y - top) / span(), 0, 1) * (NOW - START);
+    const q = clamp((y - top) / unit(), 0, sum - 1e-6),
+      qi = C.findLastIndex((c) => q >= c.at);
+    let u = qi + clamp((q - C[qi].at) / C[qi].w, 0, 0.9999);
+    if (flow.matches) {
+      const line = innerHeight * 0.4,
+        i = Math.max(
+          0,
+          C.findLastIndex((c) => c.el.getBoundingClientRect().top <= line)
+        ),
+        r = C[i].el.getBoundingClientRect();
+      u = i + clamp((line - r.top) / r.height, 0, 0.999);
+      if (y < top * 0.5) u = 0;
+    }
+    const at = Math.floor(u),
+      on = C[at],
+      f = u - at,
+      t = timeAt(on, f);
+    let beat = -1;
+    if (on.theme === "efr") {
+      beat = Math.min(beats.length - 1, Math.floor(f * beats.length));
+      beats.forEach((x, i) => x.classList.toggle("on", i === beat));
+    }
+    if (stage.dataset.beat !== String(beat)) {
+      stage.dataset.beat = beat;
+      [...tabs.children].forEach((x, i) => (i === beat ? x.setAttribute("aria-current", "step") : x.removeAttribute("aria-current")));
+    }
+    stage.classList.toggle("xray", !flow.matches && beat === 0 && f * beats.length > 0.62);
+    dispatchEvent(
+      new CustomEvent("era", {
+        detail: { theme: on.theme, f, beat, bf: f * beats.length - beat, flow: flow.matches, near: y > 8 && y > top - innerHeight },
+      })
+    );
     root.style.setProperty("--k", k.toFixed(3));
     strip.classList.toggle("full", k > 0.55);
     head.style.left = pct(t);
@@ -95,15 +179,13 @@
     scrub.value = t;
     scrub.setAttribute("aria-valuetext", label(t));
     dateEl.textContent = label(t);
-    // the most recently started era covering t; in a gap, the last one before it
-    const on =
-      E.filter((e) => e.a <= t + 0.002 && e.b >= t - 0.002).sort((p, q) => q.a - p.a)[0] ||
-      E.filter((e) => e.a <= t).sort((p, q) => q.a - p.a)[0] ||
-      E[E.length - 1];
-    E.forEach((e) => (e.el.hidden = e !== on));
+    const nx = C[at + 1];
+    next.textContent = nx ? "Keep going: " + nx.chapter + " ↓" : "Back to top ↑";
+    next.onclick = () => (nx ? to(at + 1.02, true) : scrollTo({ top: 0, behavior: still.matches ? "instant" : "smooth" }));
+    C.forEach((e) => (e.el.hidden = !flow.matches && e !== on));
     stage.dataset.theme = on.theme;
     const near = [...N].sort((p, q) => Math.abs(p.t - t) - Math.abs(q.t - t)),
-      close = near.slice(0, 3).filter((n) => Math.abs(n.t - t) < 1.3);
+      close = near.slice(0, 3).filter((n) => n.t >= on.lo && n.t <= on.hi);
     N.forEach((n) => {
       n.el.hidden = !close.includes(n);
       n.el.classList.toggle("now", n === near[0] && close.includes(n));

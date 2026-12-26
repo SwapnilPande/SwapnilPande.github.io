@@ -5,4 +5,6 @@ module.exports = {
   skippedContentGlobs: ["_site/assets/**/*.html"],
   // home.js builds these class names at runtime (`bar r${row}`)
   safelist: ["r1", "r2"],
+  // home.js sets data-beat to a number at runtime; keep every [data-beat=…] rule
+  dynamicAttributes: ["data-beat"],
 };
